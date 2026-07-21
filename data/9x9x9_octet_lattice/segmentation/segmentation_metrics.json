@@ -1,0 +1,60 @@
+{
+  "input": "C:\\llnl_data_science_challenge_2026\\data\\9x9x9_octet_lattice\\9x9x9_octet_lattice.tif",
+  "shape": [
+    761,
+    815,
+    837
+  ],
+  "dtype": ">u2",
+  "minimum": 0,
+  "maximum": 65535,
+  "threshold": 40127,
+  "foreground": 58328902,
+  "background": 460791053,
+  "fraction": 0.11236112470382688,
+  "components": 1539,
+  "largest_component": 58324716,
+  "history": [
+    {
+      "threshold": 39627,
+      "offset_from_otsu": -500,
+      "foreground_fraction": 0.11870688938751765,
+      "components": 15178,
+      "largest_component_voxels": 938364,
+      "largest_component_fraction_of_foreground": 0.9660788706409476
+    },
+    {
+      "threshold": 39877,
+      "offset_from_otsu": -250,
+      "foreground_fraction": 0.11648676922776091,
+      "components": 17578,
+      "largest_component_voxels": 915522,
+      "largest_component_fraction_of_foreground": 0.9605265090552759
+    },
+    {
+      "threshold": 40127,
+      "offset_from_otsu": 0,
+      "foreground_fraction": 0.11437248546888214,
+      "components": 20058,
+      "largest_component_voxels": 893502,
+      "largest_component_fraction_of_foreground": 0.9547532393150155
+    },
+    {
+      "threshold": 40377,
+      "offset_from_otsu": 250,
+      "foreground_fraction": 0.11230708688361907,
+      "components": 22646,
+      "largest_component_voxels": 871962,
+      "largest_component_fraction_of_foreground": 0.948871859717546
+    },
+    {
+      "threshold": 40627,
+      "offset_from_otsu": 500,
+      "foreground_fraction": 0.11031196073542855,
+      "components": 25344,
+      "largest_component_voxels": 850269,
+      "largest_component_fraction_of_foreground": 0.9420000199419247
+    }
+  ],
+  "slice_index": 380
+}
