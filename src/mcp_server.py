@@ -2,6 +2,7 @@ from fastmcp import FastMCP
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
+from skeletonization import skeletonize_mask
 # Initialize the MCP server
 mcp = FastMCP("CT Segmentation")
 
@@ -166,7 +167,41 @@ def skeletonize(input_filepath: str, output_filepath: str) -> str:
     Returns:
         A status message indicating success and the save location, or an error message.
     """
-    pass # Implementation goes here, calling skeletonize_mask internally
+    try:
+        input_path = Path(input_filepath)
+        output_path = Path(output_filepath)
+
+        if not input_path.exists():
+            return f"Error: Input file does not exist: {input_path}"
+
+        if input_path.suffix.lower() != ".npy":
+            return "Error: The input file must be a .npy file."
+
+        if output_path.suffix.lower() != ".npy":
+            return "Error: The output file must be a .npy file."
+
+        mask = np.load(input_path, mmap_mode="r")
+        if mask.ndim != 3:
+            return (
+                "Error: Expected a 3D segmentation mask, "
+                f"but received an array with shape {mask.shape}."
+            )
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        extracted_skeleton = skeletonize_mask(str(input_path), str(output_path))
+
+        if extracted_skeleton is None:
+            return "Error: Skeletonization did not produce an output."
+
+        return (
+            "Skeletonization completed successfully. "
+            f"Input shape: {mask.shape}. "
+            f"Skeleton voxels: {int(np.count_nonzero(extracted_skeleton)):,}. "
+            f"Saved result to: {output_path.resolve()}"
+        )
+
+    except Exception as error:
+        return f"Error while skeletonizing the segmentation mask: {error}"
 
 if __name__ == "__main__":
     # Run the FastMCP server, exposing the tools over standard I/O (default)
