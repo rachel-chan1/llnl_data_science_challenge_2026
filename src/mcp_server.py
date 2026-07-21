@@ -2,6 +2,7 @@ from fastmcp import FastMCP
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
+from skeletonization import skeletonize_mask
 # Initialize the MCP server
 mcp = FastMCP("CT Segmentation")
 
@@ -166,7 +167,48 @@ def skeletonize(input_filepath: str, output_filepath: str) -> str:
     Returns:
         A status message indicating success and the save location, or an error message.
     """
-    pass # Implementation goes here, calling skeletonize_mask internally
+    try:
+        input_path = Path(input_filepath)
+        output_path = Path(output_filepath)
+
+        # Check that the input file exists.
+        if not input_path.exists():
+            return f"Error: Input file does not exist: {input_path}"
+
+        # Both the input and output should be NumPy files.
+        if input_path.suffix.lower() != ".npy":
+            return "Error: The input file must be a .npy file."
+
+        if output_path.suffix.lower() != ".npy":
+            return "Error: The output file must be a .npy file."
+
+        # Create the output directory if it does not exist.
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        # Call the existing API function from skeletonization.py.
+        skeleton = skeletonize_mask(
+            file_path=str(input_path),
+            output_path=str(output_path),
+        )
+
+        if skeleton is None:
+            return (
+                "Error: Skeletonization did not return a result. "
+                "Check the server output for more details."
+            )
+
+        skeleton_voxels = int(np.count_nonzero(skeleton))
+
+        return (
+            "Skeletonization completed successfully. "
+            f"Input file: {input_path.resolve()}. "
+            f"Skeleton shape: {skeleton.shape}. "
+            f"Non-zero skeleton voxels: {skeleton_voxels:,}. "
+            f"Saved result to: {output_path.resolve()}"
+        )
+
+    except Exception as error:
+        return f"Error while skeletonizing the segmentation mask: {error}"
 
 if __name__ == "__main__":
     # Run the FastMCP server, exposing the tools over standard I/O (default)
